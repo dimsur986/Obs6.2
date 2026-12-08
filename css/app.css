@@ -1,1 +1,156 @@
+    * { -webkit-tap-highlight-color: transparent; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.5); }
 
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0.75rem); }
+
+    /* ---------- Halaman awal: umpan balik hasil scan ---------- */
+    @keyframes scanflash { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, .65); border-color: #10b981; }
+      100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } }
+    .scan-flash { animation: scanflash 1.4s ease-out; border-color: #10b981 !important; }
+    @media (prefers-reduced-motion: reduce) { .scan-flash { animation: none; } }
+
+    /* ---------- Halaman login ---------- */
+    .login-grid {
+      background-image:
+        linear-gradient(rgba(20, 184, 166, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 184, 166, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .login-trace { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+      stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: login-sweep 6s linear infinite; }
+    .login-trace.pleth { animation-duration: 8s; animation-delay: .8s; }
+    @keyframes login-sweep {
+      0%   { stroke-dashoffset: 1000; opacity: 1; }
+      78%  { stroke-dashoffset: 0;    opacity: 1; }
+      100% { stroke-dashoffset: 0;    opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .login-trace { animation: none; stroke-dashoffset: 0; }
+    }
+    .login-input { width: 100%; padding: 0.7rem 0.85rem; border-radius: 0.75rem; background: #0d131f; color: #f1f5f9;
+      border: 1px solid #1e293b; font-size: 0.9rem; }
+    .login-input::placeholder { color: #475569; }
+    .login-input:focus { outline: none; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2); }
+    .login-btn:focus-visible, .login-link:focus-visible { outline: 2px solid #14b8a6; outline-offset: 2px; }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10pt !important;
+      }
+      .no-print,
+      #mobile-header,
+      #sticky-context-bar,
+      #mobile-bottom-nav,
+      #mobile-quick-bar,
+      #desktop-sidebar,
+      #nav-drawer-overlay,
+      #bottom-sheet-overlay,
+      #modal-overlay,
+      #toast-container {
+        display: none !important;
+      }
+      #app-shell,
+      #main-scroll-area,
+      #view-laporan {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      #laporan-controls-col {
+        display: none !important;
+      }
+      #laporan-preview-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-column: span 12 / span 12 !important;
+      }
+      #print-sheet {
+        border: 1.5px solid #0f172a !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 10px !important;
+        page-break-inside: avoid;
+      }
+      #print-sheet * {
+        color: #0f172a !important;
+        border-color: #334155 !important;
+      }
+    }
+  
+
+/* =====================================================================
+   TAHAP 4B — Redesain visual: Deep Navy + Teal, bersih, mobile-first
+   ===================================================================== */
+:root { --navy: #0b2545; --navy-2: #13315c; --teal: #0d9488; --bg-soft: #f4f7fa; }
+html:not(.dark) body { background: var(--bg-soft); color: var(--navy); }
+html:not(.dark) .text-slate-900 { color: var(--navy); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Header navy (mode terang). Mode gelap memakai palet ok-* yang sudah navy-gelap. */
+html:not(.dark) #mobile-header { background: var(--navy); border-bottom-color: var(--navy-2); color: #fff; }
+html:not(.dark) #mobile-header #hdr-patient-name { color: #fff; }
+html:not(.dark) #mobile-header .text-slate-500,
+html:not(.dark) #mobile-header .text-slate-400 { color: #b9c7dc; }
+html:not(.dark) #mobile-header .text-teal-600 { color: #5eead4; }
+html:not(.dark) #mobile-header .bg-slate-100 { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.18); }
+html:not(.dark) #mobile-header .text-slate-700 { color: #fff; }
+html:not(.dark) #mobile-header .bg-teal-100 { background: #ccfbf1; color: #0f4c4a; }
+
+/* Bottom nav: aktif = navy tebal + garis atas teal */
+html:not(.dark) #mobile-bottom-nav .text-teal-600 { color: var(--navy); }
+
+#mobile-header > div:first-child { flex: 1 1 0; min-width: 0; }
+#mobile-header .min-w-0 { min-width: 0; }
+#mobile-header .truncate { max-width: 100%; }
+@media (max-width: 767px) {
+  /* Header: nama pasien tidak lagi terjepit lencana; lencana pindah ke baris sendiri bila sempit */
+  #mobile-header > div:first-child { flex: 1 1 0; min-width: 0; }
+  #mobile-header .min-w-0 > .flex.items-center.gap-2 { flex-wrap: wrap; row-gap: 2px; }
+  #hdr-patient-name { flex: 1 1 100%; min-width: 0; font-size: 15px; }
+  /* "+" ada di Home & drawer; tombol Mode OK tetap */
+  #mobile-header button[aria-label="Pasien baru"] { display: none; }
+  /* Strip vital + pill sync dalam satu baris; strip bisa digeser */
+  #sticky-context-bar > div { flex-wrap: nowrap; gap: .5rem; }
+  #sticky-context-bar .overflow-x-auto { width: auto !important; flex: 1 1 0; min-width: 0; justify-content: flex-start; gap: .625rem; }
+  /* Cegah zoom otomatis iOS saat fokus input; sentuhan >= 44px */
+  input, select, textarea { font-size: 16px !important; min-width: 0; max-width: 100%; }
+  .workspace-view { overflow-x: clip; }
+  .lsub-btn, .phase-pill { min-height: 44px; }
+  .phase-pill { scroll-snap-align: start; }
+  .lsub-btn { flex: 1 1 0; }
+}
+/* Ruang di bawah isi agar tidak tertutup bottom nav / bar aksi cepat */
+@media (max-width: 767px) { main, #view-home, .workspace-view { scroll-padding-bottom: 9rem; } .workspace-view { padding-bottom: 7.5rem; } }
+
+/* Tablet (768–1099 px): sidebar sudah ada, jadi aksi header diringkas agar tidak meluap.
+   Pasien baru, Operan, dan peringatan alergi tetap tersedia lewat sidebar/Home/tab Operan/lencana alergi. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  #desktop-allergy-banner, #mobile-header .md\:flex > button:not(:last-child) { display: none !important; }
+}
+
+/* Kontras tombol di header navy & penyelarasan label sidebar */
+html:not(.dark) #mobile-header .text-teal-700 { color: #99f6e4; }
+html:not(.dark) #mobile-header .border-teal-600 { border-color: #5eead4; }
+html:not(.dark) #mobile-header .hover\:bg-teal-50:hover { background: rgba(255,255,255,.1); }
+.nav-btn-desktop { justify-content: flex-start !important; gap: .75rem; }
+.nav-btn-desktop .sidebar-label { flex: 1 1 auto; text-align: left; }
