@@ -1314,6 +1314,7 @@
       const n = document.getElementById('login-notice');
       if (notice) { n.textContent = notice; n.classList.remove('hidden'); } else { n.classList.add('hidden'); }
       document.getElementById('login-apikey').value = authApiKey();
+      updateLoginFbPill();
       document.getElementById('login-setup').open = !/^AIza/.test(authApiKey());
       document.getElementById('login-password').value = '';
       document.getElementById('login-error').textContent = '';
@@ -1342,6 +1343,22 @@
       input.type = show ? 'text' : 'password';
       document.getElementById('login-toggle-pw').textContent = show ? 'Sembunyikan' : 'Lihat';
     }
+
+    // Pill status di layar login: mencerminkan kondisi nyata Web API Key & jaringan (bukan simulasi)
+    function updateLoginFbPill() {
+      const dot = document.getElementById('login-fb-dot');
+      const label = document.getElementById('login-fb-label');
+      if (!dot || !label) return;
+      const typed = (document.getElementById('login-apikey')?.value || '').trim();
+      const ready = /^AIza/.test(typed || authApiKey());
+      let tone = 'bg-emerald-500', text = 'Firebase: siap';
+      if (!ready) { tone = 'bg-amber-500'; text = 'Firebase: belum diatur'; }
+      else if (!navigator.onLine) { tone = 'bg-amber-500'; text = 'Firebase: offline'; }
+      dot.className = 'w-2 h-2 rounded-full ' + tone;
+      label.textContent = text;
+    }
+    window.addEventListener('online', updateLoginFbPill);
+    window.addEventListener('offline', updateLoginFbPill);
 
     function saveLoginApiKey() {
       const v = (document.getElementById('login-apikey').value || '').trim();
