@@ -1,0 +1,10 @@
+{
+  "name": "INTRA-OBS & PACU — Clinical Anesthesia Workspace",
+  "short_name": "INTRA-OBS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06090f",
+  "theme_color": "#0d9488",
+  "lang": "id"
+}
