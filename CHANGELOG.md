@@ -55,3 +55,8 @@
 - Form dinamis per teknik anestesi, WHO Sign-In 4-status + tindak lanjut, dan desain ulang isi form Klinis (Askep, obat, cairan) — tampilan form lama dipertahankan, hanya dirapikan.
 - Keyboard virtual/elemen tertutup keyboard, koneksi lambat, dan perangkat iOS/Android nyata belum diuji (hanya emulasi Chromium).
 - Font Inter/JetBrains Mono belum di-vendor (memakai font sistem bila Google Fonts tak termuat); html2pdf masih dari CDN.
+## Login — desain baru (tampilan saja)
+- Layar login diganti: header navy + gelombang EKG, kartu mengambang, pill status Firebase. Semua id dan handler auth dipertahankan (`submitLogin`, `submitForgotPassword`, `boot.js`); logika autentikasi tidak diubah.
+- Pill Firebase menampilkan kondisi nyata (API Key belum diisi / siap / offline) lewat `updateLoginFbPill()`; tidak ada latensi atau status simulasi.
+- Tailwind dibangun ulang; cache service worker naik ke v10.
+

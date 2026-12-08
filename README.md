@@ -19,7 +19,7 @@ di browser, dengan opsi sinkronisasi real-time ke Firebase.
 | `js/home.js`               | Dashboard Home & kartu Handover Center (dimuat sebelum app.js)|
 | `js/app.js`                | Logika aplikasi lainnya (belum dipecah per modul)          |
 | `manifest.webmanifest`     | Metadata PWA                                               |
-| `sw.js`                    | Service worker (cache `intra-obs-v9`)                      |
+| `sw.js`                    | Service worker (cache `intra-obs-v10`)                      |
 | `tests/check.js`           | Uji statis: `node tests/check.js`                          |
 
 Seluruh file dan folder **harus dipertahankan strukturnya** saat di-deploy (mis. GitHub
