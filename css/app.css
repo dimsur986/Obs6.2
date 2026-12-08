@@ -35,6 +35,10 @@
     @media (prefers-reduced-motion: reduce) {
       .login-trace { animation: none; stroke-dashoffset: 0; }
     }
+    .login-hero { background: linear-gradient(to bottom, #0b1f33, #102c49 50%, #163b61); }
+    .login-pill { list-style: none; }
+    .login-pill::-webkit-details-marker { display: none; }
+    #login-setup[open] .login-chev { transform: rotate(180deg); }
     .login-input { width: 100%; padding: 0.7rem 0.85rem; border-radius: 0.75rem; background: #0d131f; color: #f1f5f9;
       border: 1px solid #1e293b; font-size: 0.9rem; }
     .login-input::placeholder { color: #475569; }
