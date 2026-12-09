@@ -1305,18 +1305,119 @@
       if (authSession) { authSession = { ...authSession, ...fbAuth }; saveAuthSession(); }
     }
 
+    let loginLang = 'id';
+
+    const LOGIN_COPY = {
+      id: {
+        infoText: 'Masuk ke Workspace Klinis — Gunakan email dan password yang didaftarkan oleh admin unit.',
+        emailLabel: 'Email',
+        emailPlaceholder: 'nama@rumahsakit.id',
+        passwordLabel: 'Password',
+        passwordPlaceholder: 'Masukkan password',
+        capsLock: 'Caps Lock aktif',
+        forgotBtn: 'Lupa password?',
+        submitBtn: 'Masuk ke Workspace',
+        footerHelp: 'Akun dibuat oleh admin unit • Hubungi Admin Unit jika ada kendala',
+        forgotBack: '← Kembali ke halaman masuk',
+        forgotTitle: 'Atur ulang password',
+        forgotDesc: 'Masukkan email akun Anda. Kami kirim tautan untuk membuat password baru.',
+        forgotSubmit: 'Kirim tautan reset',
+        forgotSpam: 'Email bisa masuk ke folder spam. Bila tidak sampai dalam beberapa menit, minta admin unit mengatur ulang password Anda.',
+        sysOnline: 'Sistem: Terhubung (Firebase) • v1.4.2',
+        sysOffline: 'Sistem: Mode Offline (Lokal) • v1.4.2'
+      },
+      en: {
+        infoText: 'Sign in to Clinical Workspace — Use the email and password registered by your unit administrator.',
+        emailLabel: 'Email',
+        emailPlaceholder: 'name@hospital.org',
+        passwordLabel: 'Password',
+        passwordPlaceholder: 'Enter password',
+        capsLock: 'Caps Lock is on',
+        forgotBtn: 'Forgot password?',
+        submitBtn: 'Sign in to Workspace',
+        footerHelp: 'Accounts are provisioned by unit admin • Contact Unit Admin for assistance',
+        forgotBack: '← Back to sign in',
+        forgotTitle: 'Reset Password',
+        forgotDesc: 'Enter your registered email address. We will send a link to create a new password.',
+        forgotSubmit: 'Send Reset Link',
+        forgotSpam: 'Emails may land in your spam folder. If it does not arrive within a few minutes, ask your unit admin to reset your password.',
+        sysOnline: 'System: Connected (Firebase) • v1.4.2',
+        sysOffline: 'System: Offline Mode (Local) • v1.4.2'
+      }
+    };
+
+    function setLoginLang(lang) {
+      loginLang = lang === 'en' ? 'en' : 'id';
+      const c = LOGIN_COPY[loginLang];
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+      setText('login-info-text', c.infoText);
+      setText('login-email-label', c.emailLabel);
+      setPh('login-email', c.emailPlaceholder);
+      setText('login-password-label', c.passwordLabel);
+      setPh('login-password', c.passwordPlaceholder);
+      setText('login-capslock-text', c.capsLock);
+      setText('login-forgot-btn', c.forgotBtn);
+      const submitBtn = document.getElementById('login-submit');
+      if (submitBtn && !submitBtn.disabled) submitBtn.textContent = c.submitBtn;
+      setText('login-footer-help', c.footerHelp);
+      setText('forgot-back-btn', c.forgotBack);
+      setText('forgot-title', c.forgotTitle);
+      setText('forgot-desc', c.forgotDesc);
+      setText('forgot-email-label', c.emailLabel);
+      setPh('forgot-email', c.emailPlaceholder);
+      const forgotBtn = document.getElementById('forgot-submit');
+      if (forgotBtn && !forgotBtn.disabled) forgotBtn.textContent = c.forgotSubmit;
+      setText('forgot-spam-note', c.forgotSpam);
+
+      document.getElementById('login-lang-id')?.classList.toggle('is-active', loginLang === 'id');
+      document.getElementById('login-lang-en')?.classList.toggle('is-active', loginLang === 'en');
+      updateLoginFooterStatus();
+    }
+
+    function toggleLoginTheme() {
+      const html = document.documentElement;
+      const nextDark = !html.classList.contains('dark');
+      html.classList.toggle('dark', nextDark);
+      try { localStorage.setItem('obs6_theme', nextDark ? 'dark' : 'light'); } catch {}
+    }
+
+    function updateLoginCapsLock(e) {
+      const badge = document.getElementById('login-capslock');
+      if (!badge || !e || typeof e.getModifierState !== 'function') return;
+      badge.classList.toggle('hidden', !e.getModifierState('CapsLock'));
+    }
+
+    function hideLoginCapsLock() {
+      document.getElementById('login-capslock')?.classList.add('hidden');
+    }
+
+    function updateLoginFooterStatus() {
+      const dot = document.getElementById('login-footer-dot');
+      const sys = document.getElementById('login-footer-sys');
+      if (!dot || !sys) return;
+      const c = LOGIN_COPY[loginLang] || LOGIN_COPY.id;
+      const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+      dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (online ? 'bg-emerald-500' : 'bg-amber-500');
+      sys.textContent = online ? c.sysOnline : c.sysOffline;
+    }
+
     function showLoginScreen(notice) {
       resetLockForLoggedOut(); // layar login tidak boleh tertimpa / tertumpuk overlay PIN
       hideAuthPending();
       const el = document.getElementById('login-screen');
       el.classList.remove('hidden');
       showLoginView('login');
+      setLoginLang(loginLang);
       const n = document.getElementById('login-notice');
       if (notice) { n.textContent = notice; n.classList.remove('hidden'); } else { n.classList.add('hidden'); }
       document.getElementById('login-apikey').value = authApiKey();
+      updateLoginFbPill();
       document.getElementById('login-setup').open = !/^AIza/.test(authApiKey());
       document.getElementById('login-password').value = '';
       document.getElementById('login-error').textContent = '';
+      hideLoginCapsLock();
       setTimeout(() => document.getElementById('login-email')?.focus(), 50);
     }
 
@@ -1338,10 +1439,30 @@
 
     function toggleLoginPassword() {
       const input = document.getElementById('login-password');
+      const openSvg = document.getElementById('login-eye-open');
+      const closedSvg = document.getElementById('login-eye-closed');
+      if (!input) return;
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
-      document.getElementById('login-toggle-pw').textContent = show ? 'Sembunyikan' : 'Lihat';
+      if (openSvg) openSvg.classList.toggle('hidden', show);
+      if (closedSvg) closedSvg.classList.toggle('hidden', !show);
     }
+
+    // Pill status di layar login: mencerminkan kondisi nyata Web API Key & jaringan (bukan simulasi)
+    function updateLoginFbPill() {
+      const dot = document.getElementById('login-fb-dot');
+      const label = document.getElementById('login-fb-label');
+      if (!dot || !label) return;
+      const typed = (document.getElementById('login-apikey')?.value || '').trim();
+      const ready = /^AIza/.test(typed || authApiKey());
+      let tone = 'bg-emerald-500', text = 'Firebase: siap';
+      if (!ready) { tone = 'bg-amber-500'; text = 'Firebase: belum diatur'; }
+      else if (!navigator.onLine) { tone = 'bg-amber-500'; text = 'Firebase: offline'; }
+      dot.className = 'w-2 h-2 rounded-full ' + tone;
+      label.textContent = text;
+    }
+    window.addEventListener('online', () => { updateLoginFbPill(); updateLoginFooterStatus(); });
+    window.addEventListener('offline', () => { updateLoginFbPill(); updateLoginFooterStatus(); });
 
     function saveLoginApiKey() {
       const v = (document.getElementById('login-apikey').value || '').trim();

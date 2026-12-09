@@ -18,32 +18,154 @@
     @media (prefers-reduced-motion: reduce) { .scan-flash { animation: none; } }
 
     /* ---------- Halaman login ---------- */
-    .login-grid {
-      background-image:
-        linear-gradient(rgba(20, 184, 166, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(20, 184, 166, 0.07) 1px, transparent 1px);
-      background-size: 24px 24px;
+    #login-screen { background-color: #F4F7FA; color: #0f172a; }
+    .dark #login-screen { background-color: #0B1220; color: #f1f5f9; }
+    .login-bg-grad {
+      background: linear-gradient(135deg, rgba(230, 240, 250, 0.92), #F4F7FA 50%, rgba(220, 233, 249, 0.8));
     }
-    .login-trace { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
-      stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: login-sweep 6s linear infinite; }
-    .login-trace.pleth { animation-duration: 8s; animation-delay: .8s; }
-    @keyframes login-sweep {
-      0%   { stroke-dashoffset: 1000; opacity: 1; }
-      78%  { stroke-dashoffset: 0;    opacity: 1; }
-      100% { stroke-dashoffset: 0;    opacity: 0; }
+    .dark .login-bg-grad {
+      background: linear-gradient(135deg, #0F1A2E, #0B1220 50%, #0E2240);
+    }
+    .medical-micro-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 82, 186, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 82, 186, 0.06) 1px, transparent 1px),
+        linear-gradient(to right, rgba(15, 82, 186, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 82, 186, 0.025) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    }
+    .dark .medical-micro-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    }
+    @keyframes ecgFlowSlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ecg-wave-track {
+      animation: ecgFlowSlow 10s linear infinite;
+      will-change: transform;
     }
     @media (prefers-reduced-motion: reduce) {
-      .login-trace { animation: none; stroke-dashoffset: 0; }
+      .ecg-wave-track { animation: none !important; }
     }
-    .login-hero { background: linear-gradient(to bottom, #0b1f33, #102c49 50%, #163b61); }
+    .login-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+    .dark .login-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(30, 41, 59, 0.92);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+    .login-util-pill {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      color: #475569;
+    }
+    .dark .login-util-pill {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      color: #cbd5e1;
+    }
+    .login-lang-btn { color: #475569; }
+    .dark .login-lang-btn { color: #94a3b8; }
+    .login-lang-btn.is-active { background: #0F52BA; color: #ffffff; }
+    .login-badge-io {
+      background: #0F52BA;
+      box-shadow: 0 10px 15px -3px rgba(15, 82, 186, 0.28), 0 0 0 4px rgba(15, 82, 186, 0.12);
+    }
+    .login-subtext { color: #0F52BA; }
+    .dark .login-subtext { color: #38bdf8; }
+    .login-info-box {
+      background: rgba(15, 82, 186, 0.06);
+      border: 1px solid rgba(15, 82, 186, 0.2);
+      color: #334155;
+    }
+    .dark .login-info-box {
+      background: rgba(8, 47, 73, 0.45);
+      border: 1px solid rgba(7, 89, 133, 0.65);
+      color: #cbd5e1;
+    }
+    .login-label { color: #334155; }
+    .dark .login-label { color: #cbd5e1; }
+    .login-muted { color: #64748b; }
+    .dark .login-muted { color: #94a3b8; }
+    .login-divider { border-color: rgba(226, 232, 240, 0.9); }
+    .dark .login-divider { border-color: #1e293b; }
+    .login-capslock-badge {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .dark .login-capslock-badge {
+      background: rgba(69, 26, 3, 0.82);
+      border: 1px solid #b45309;
+      color: #fcd34d;
+    }
+    .login-input-wrap { position: relative; }
+    .login-input-icon {
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      padding-left: 0.875rem;
+      color: #94a3b8;
+    }
+    .login-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .login-input.has-left-icon { padding-left: 2.5rem; }
+    .login-input.has-right-btn { padding-right: 2.75rem; }
+    .dark .login-input {
+      background: rgba(2, 6, 23, 0.72);
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+    .login-input::placeholder { color: #94a3b8; }
+    .dark .login-input::placeholder { color: #64748b; }
+    .login-input:focus {
+      outline: none;
+      border-color: #0F52BA;
+      box-shadow: 0 0 0 3px rgba(15, 82, 186, 0.2);
+    }
+    .login-eye-btn {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 2.75rem;
+      color: #64748b;
+    }
+    .login-eye-btn:hover { color: #0F52BA; }
+    .dark .login-eye-btn:hover { color: #38bdf8; }
+    .login-primary-btn {
+      background: #0F52BA;
+      box-shadow: 0 10px 15px -3px rgba(15, 82, 186, 0.25);
+    }
+    .login-primary-btn:hover:not(:disabled) { background: #0B3E91; }
     .login-pill { list-style: none; }
     .login-pill::-webkit-details-marker { display: none; }
     #login-setup[open] .login-chev { transform: rotate(180deg); }
-    .login-input { width: 100%; padding: 0.7rem 0.85rem; border-radius: 0.75rem; background: #0d131f; color: #f1f5f9;
-      border: 1px solid #1e293b; font-size: 0.9rem; }
-    .login-input::placeholder { color: #475569; }
-    .login-input:focus { outline: none; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2); }
-    .login-btn:focus-visible, .login-link:focus-visible { outline: 2px solid #14b8a6; outline-offset: 2px; }
+    .login-btn:focus-visible, .login-link:focus-visible {
+      outline: 2px solid #0F52BA;
+      outline-offset: 2px;
+    }
 
     @media print {
       @page {
