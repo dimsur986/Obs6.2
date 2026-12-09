@@ -7,7 +7,7 @@
     const DEFAULT_FIREBASE_CFG = {
       enabled: true,
       databaseURL: 'https://intra-obs-default-rtdb.asia-southeast1.firebasedatabase.app',
-      apiKey: 'AIzaSyAStFeTncZX19RiCxm8HTnMeZhrz84s9eI',
+      apiKey: '',
       projectId: 'intra-obs',
       unitCode: 'OK-01'
     };
